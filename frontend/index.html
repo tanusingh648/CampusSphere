@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusSphere</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>CampusSphere</h2>
+        <p>Campus Management</p>
+
+        <button onclick="loadDashboard()">Dashboard</button>
+        <button onclick="loadData('students')">Students</button>
+        <button onclick="loadData('events')">Events</button>
+        <button onclick="loadData('clubs')">Clubs</button>
+        <button onclick="loadData('notices')">Notices</button>
+        <button onclick="loadData('analytics/students')">Analytics</button>
+    </aside>
+
+    <main>
+        <header>
+            <h1 id="heading">Campus Overview</h1>
+            <span class="status" id="status">Connecting...</span>
+        </header>
+
+        
+<section id="student-form" class="panel" hidden>
+    <h2>Add New Student</h2>
+
+    <form onsubmit="addStudent(event)">
+        <input id="roll_no" type="number" placeholder="Roll Number" required>
+        <input id="name" placeholder="Student Name" required>
+        <input id="branch" placeholder="Branch" required>
+        <input id="year" type="number" placeholder="Year" min="1" max="4" required>
+        <input id="marks" type="number" placeholder="Marks" min="0" max="100" step="any" required>
+        <input id="skills" placeholder="Skills (comma separated)">
+        <button type="submit">Add Student</button>
+    </form>
+</section>
+
+<section id="cards" class="cards"></section>
+
+        <section class="panel">
+            <h2 id="section-title">Upcoming Events</h2>
+            <div id="content"></div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
