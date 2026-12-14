@@ -1,9 +1,10 @@
-﻿const cards = document.getElementById("cards");
+﻿const API_URL = "https://campussphere-ucwx.onrender.com";
+const cards = document.getElementById("cards");
 const content = document.getElementById("content");
 const status = document.getElementById("status");
 
 async function fetchData(endpoint) {
-    const response = await fetch("/" + endpoint);
+    const response = await fetch(API_URL + "/" + endpoint);
 
     if (!response.ok) {
         throw new Error("API request failed");
@@ -130,7 +131,7 @@ async function addStudent(event) {
     };
 
     try {
-        const response = await fetch("/students", {
+        const response = await fetch(API_URL +"/students", {
             method: "POST",
             headers: {"Content-Type": "application/json"},
             body: JSON.stringify(student)
@@ -181,7 +182,7 @@ async function updateMarks(roll_no) {
 
     try {
         const response = await fetch(
-            `/students/${roll_no}?marks=${Number(marks)}`,
+            `${API_URL}/students/${roll_no}?marks=${Number(marks)}`,
             {method: "PUT"}
         );
 
@@ -206,7 +207,7 @@ async function deleteStudent(roll_no) {
 
     try {
         const response = await fetch(
-            `/students/${roll_no}`,
+            `${API_URL}/students/${roll_no}`,
             {method: "DELETE"}
         );
 

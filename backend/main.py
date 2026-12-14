@@ -1,9 +1,20 @@
 ﻿from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from database import students, events, clubs, notices
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="CampusSphere API")
-
+app = FastAPI(title="CampusSphere API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5500",
+        "http://127.0.0.1:5500"
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 class Student(BaseModel):
     roll_no: int
     name: str
