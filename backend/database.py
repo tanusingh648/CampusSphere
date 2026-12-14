@@ -1,9 +1,14 @@
 from pymongo import MongoClient
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
 
 client = MongoClient(
-        "mongodb://localhost:27017/",
-         serverSelectionTimeoutMS=5000
+    os.getenv("MONGO_URI"),
+    serverSelectionTimeoutMS=5000
 )
+
 db = client["CampusSphere"]
 
 students = db["students"]
@@ -12,5 +17,4 @@ clubs = db["clubs"]
 notices = db["notices"]
 
 client.admin.command("ping")
-print("MongoDB Connected Successfully")
-
+print("MongoDB Atlas Connected Successfully")
